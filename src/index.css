@@ -1,0 +1,464 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #3A2620;
+  --ink-2: #2B1813;
+  --muted: #8A6F66;
+  --pink: #F2BDB6;
+  --rose-gold: #B88068;
+  --line: #E3CFC6;
+  --dark: #1E1310;
+  --bg: #F2E1D8;
+  --surface: #FBF5F1;
+  --surface-2: #F7ECE6;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --sheet: none;
+  --side: none;
+  --n: 1;
+  --nx: 0px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-ruqaa {
+    font-family: 'Aref Ruqaa', serif;
+  }
+}
+
+.font-ruqaa {
+  font-family: 'Aref Ruqaa', serif;
+}
+
+.font-ui {
+  font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Blur hero and nav when modal/drawer is open */
+body.dim .dim-target {
+  filter: blur(11px) saturate(.96);
+}
+
+.dim-target {
+  transition: filter .22s var(--ease);
+}
+
+/* ================= BOUTIQUE RAIL STAGE ================= */
+.hero-shell {
+  position: relative;
+  width: 100%;
+  background: var(--bg);
+}
+
+.hero-stage-viewport {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 680px;
+  max-height: 980px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1440px;
+  height: 900px;
+  transform-origin: 0 0;
+  direction: ltr;
+  user-select: none;
+}
+
+.stage-plate {
+  position: absolute;
+  top: 0;
+  width: 1440px;
+  height: 900px;
+  object-fit: fill;
+  max-width: none;
+  pointer-events: none;
+}
+
+.stage-plate.mirror-left {
+  left: -1440px;
+  transform: scaleX(-1);
+}
+
+.stage-plate.main-plate {
+  left: 0;
+}
+
+.stage-plate.mirror-right {
+  left: 1440px;
+  transform: scaleX(-1);
+}
+
+.stage-rail {
+  position: absolute;
+  left: 17.7px;
+  top: 9.9px;
+  width: 1413.8px;
+  height: 902.2px;
+  max-width: none;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Headline & Sentence inside stage (Arabic Ruq'ah right-aligned inside left-stage hero block) */
+.stage-hl {
+  position: absolute;
+  left: 64px;
+  top: 106px;
+  width: 390px;
+  z-index: 5;
+  direction: rtl;
+  text-align: right;
+  color: var(--ink-2);
+  font-family: 'Aref Ruqaa', serif;
+  font-weight: 700;
+  font-size: 76px;
+  line-height: 1.06;
+  margin: 0;
+  pointer-events: none;
+}
+
+.stage-hl span {
+  display: block;
+}
+
+.stage-sub {
+  position: absolute;
+  left: 446px;
+  top: 174px;
+  width: 248px;
+  z-index: 5;
+  direction: rtl;
+  text-align: right;
+  color: var(--ink);
+  font-family: 'Cairo', sans-serif;
+  font-size: 15.5px;
+  line-height: 1.65;
+  font-weight: 500;
+  margin: 0;
+  pointer-events: none;
+}
+
+/* Dress sprites */
+.dress {
+  position: absolute;
+  top: 291px;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  transition: left .34s var(--ease), opacity .22s linear;
+}
+
+.dress.on {
+  z-index: 40 !important;
+}
+
+.dress.flying {
+  z-index: 26 !important;
+}
+
+.dress.gone {
+  opacity: 0 !important;
+  visibility: hidden;
+  transition: none !important;
+}
+
+.dress .gown-sprite {
+  position: absolute;
+  display: block;
+  max-width: none;
+  pointer-events: none;
+  transform: perspective(920px) rotateY(-28deg) scaleX(.84);
+  filter: drop-shadow(0 8px 11px rgba(96, 52, 38, .17));
+  transition: transform .26s var(--ease), filter .26s var(--ease);
+  will-change: transform, filter;
+}
+
+.dress.on .gown-sprite {
+  transform: perspective(920px) rotateY(0deg) scale(var(--k, 1.18));
+  filter: drop-shadow(0 22px 26px rgba(96, 52, 38, .28));
+}
+
+/* Hit columns */
+.hits-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.hit-col {
+  position: absolute;
+  top: 276px;
+  height: 592px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  outline: none;
+}
+
+.hit-col:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--rose-gold);
+  border-radius: 6px;
+}
+
+.hits-layer.disabled .hit-col {
+  pointer-events: none;
+}
+
+/* Sticker */
+.sticker {
+  position: absolute;
+  z-index: 45;
+  background: var(--pink);
+  color: var(--ink);
+  border: 0;
+  padding: 7px 15px 7px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  box-shadow: 0 3px 8px rgba(96, 52, 38, .18);
+  cursor: pointer;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 0) rotate(-4deg) scale(.9);
+  transition: opacity .16s var(--ease), transform .2s var(--ease);
+  direction: rtl;
+}
+
+.sticker.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0) rotate(-4deg) scale(1);
+}
+
+/* Shopping bag in room */
+.stage-bag {
+  position: absolute;
+  left: 84.4px;
+  top: 667.7px;
+  width: 205.3px;
+  height: 197.2px;
+  z-index: 30;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  transform-origin: 50% 100%;
+  outline: none;
+}
+
+.stage-bag:focus-visible {
+  outline: 2px solid var(--rose-gold);
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+
+.stage-bag::before {
+  content: "";
+  position: absolute;
+  left: 4%;
+  right: 2%;
+  bottom: -6px;
+  height: 22px;
+  background: radial-gradient(closest-side, rgba(110, 62, 46, .32), transparent);
+  filter: blur(3px);
+  pointer-events: none;
+}
+
+.stage-bag-img {
+  position: absolute;
+  left: -78.3px;
+  top: -642.6px;
+  width: 1383.2px;
+  height: 891px;
+  max-width: none;
+  pointer-events: none;
+}
+
+.stage-bag-badge {
+  position: absolute;
+  left: 182.6px;
+  top: 45.3px;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: #F7C9C4;
+  color: var(--ink);
+  font-family: 'Cairo', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(96, 52, 38, .14);
+  pointer-events: none;
+}
+
+/* Caption & toast under rail */
+.rail-caption {
+  position: absolute;
+  z-index: 35;
+  width: 540px;
+  text-align: center;
+  pointer-events: none;
+  direction: rtl;
+}
+
+.rail-caption-l1 {
+  font-family: 'Aref Ruqaa', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  transition: opacity .14s linear;
+}
+
+.rail-caption-l2 {
+  font-family: 'Cairo', sans-serif;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+  transition: opacity .14s linear;
+}
+
+.rail-caption.swap .rail-caption-l1,
+.rail-caption.swap .rail-caption-l2 {
+  opacity: 0;
+}
+
+.rail-toast {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translate(-50%, 8px);
+  background: var(--dark);
+  color: #FBF1EC;
+  font-family: 'Cairo', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 9px 20px;
+  border-radius: 999px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s var(--ease), transform .3s var(--ease);
+  box-shadow: 0 8px 24px rgba(30, 19, 16, .22);
+}
+
+.rail-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Intro initial hidden state */
+.js-intro .intro-hl-line,
+.js-intro .intro-sub,
+.js-intro .intro-bag,
+.js-intro .intro-caption,
+.js-intro .intro-dress {
+  opacity: 0;
+}
+
+/* Mobile rack horizontal strip (< 820px) */
+.mobile-rack-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 54px, #000 calc(100% - 32px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 54px, #000 calc(100% - 32px), transparent 100%);
+}
+
+.mobile-rack-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Scrim & Product Panel */
+.atelier-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(58, 38, 32, .16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: scrimIn .2s var(--ease) forwards;
+}
+
+.atelier-panel {
+  background: linear-gradient(135deg, #FBF5F1, #F7ECE6 60%, #F8E3E0);
+  box-shadow: 0 30px 80px rgba(70, 35, 25, .22), 0 4px 14px rgba(70, 35, 25, .08);
+  animation: panelIn .24s var(--ease) forwards;
+}
+
+@keyframes scrimIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes panelIn {
+  from { opacity: 0; transform: scale(.955); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Details disclosure arrow */
+details.atelier-details summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details.atelier-details summary::-webkit-details-marker {
+  display: none;
+}
+
+details.atelier-details .disclosure-tri {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-right: 6px solid var(--ink);
+  transition: transform .18s var(--ease);
+}
+
+details.atelier-details[open] .disclosure-tri {
+  transform: rotate(-90deg);
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "بِيرليه — أتيليه تأجير الفساتين الفاخرة في مصر",
+  "description": "منصة بِيرليه المصرية لتأجير فساتين السهرة والخطوبة والزفاف والمحجبات بخط رقعة فاخر وتجربة تسوق تفاعلية ودفع مصري متكامل.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
